@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PixelVault – XOR image and text demo</title>
+<meta name="description" content="PixelVault is an educational XOR demonstration for images and text. It is not secure encryption.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2l12 4v9c0 8-5 13-12 15C9 28 4 23 4 15V6z' fill='%231a6df0'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<svg class="deco deco-left" viewBox="0 0 160 160" aria-hidden="true"><path d="M0 160A160 160 0 0 1 160 160z" fill="#6c9cf5"/><circle cx="38" cy="42" r="12" fill="#ff6b5e"/></svg>
+<svg class="deco deco-right" viewBox="0 0 120 120" aria-hidden="true"><path d="M120 120A80 80 0 0 0 40 120z" fill="none"/><path d="M110 120a70 70 0 0 1 70-70" fill="none" stroke="#3fbf7a" stroke-width="22" transform="translate(-60 0)"/></svg>
+
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="#home" aria-label="PixelVault home">
+      <svg viewBox="0 0 48 52" width="44" height="48" aria-hidden="true">
+        <defs><clipPath id="shield"><path d="M24 2l19 7v15c0 13-8 21-19 26C13 45 5 37 5 24V9z"/></clipPath></defs>
+        <g clip-path="url(#shield)"><rect width="24" height="26" fill="#ea4335"/><rect x="24" width="24" height="26" fill="#fbbc05"/><rect y="26" width="24" height="26" fill="#34a853"/><rect x="24" y="26" width="24" height="26" fill="#4285f4"/></g>
+        <path d="M24 10l13 5v10c0 9-5.500 14-13 18-7.500-4-13-9-13-18V15z" fill="#1a6df0"/>
+        <rect x="18" y="23" width="12" height="10" rx="2" fill="#fff"/><path d="M20.500 23v-3a3.500 3.500 0 0 1 7 0v3" fill="none" stroke="#fff" stroke-width="2.200"/>
+      </svg>
+      <span>PixelVault</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#home" class="active">Home</a>
+      <a href="#about">About</a>
+      <a href="#how">How It Works</a>
+    </nav>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch to dark theme">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-text">
+    <h1>Your images,<br><span class="accent">scrambled.</span></h1>
+    <p class="lead">Encrypt and decrypt images and text with a simple XOR demonstration.</p>
+    <p class="badges">
+      <svg viewBox="0 0 24 28" width="32" height="34" aria-hidden="true"><path d="M12 1l10 4v8c0 7-4.500 11-10 14C6.500 24 2 20 2 13V5z" fill="#1a6df0"/><path d="M7.500 13.500l3 3 6-6.500" fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Educational</span><i></i><span>Fast</span><i></i><span>Easy to Use</span>
+    </p>
+  </div>
+  <svg class="hero-art" viewBox="0 0 560 330" role="img" aria-label="Illustration of a picture protected by a padlock shield">
+    <path d="M10 150A140 140 0 0 1 150 10c40 0 70 20 70 20L60 150z" fill="#6c9cf5" opacity=".75"/>
+    <path d="M410 130c60-40 140-50 150-40-10 60-60 130-140 120z" fill="#fdd870"/>
+    <path d="M470 240c20-30 60-50 80-45-10 30-30 70-65 95z" fill="#3fbf7a"/>
+    <circle cx="40" cy="206" r="14" fill="#ff6b5e"/>
+    <g fill="#9bbcf5"><circle cx="420" cy="14" r="3"/><circle cx="450" cy="14" r="3"/><circle cx="480" cy="14" r="3"/><circle cx="510" cy="14" r="3"/><circle cx="420" cy="44" r="3"/><circle cx="450" cy="44" r="3"/><circle cx="480" cy="44" r="3"/><circle cx="510" cy="44" r="3"/><circle cx="420" cy="74" r="3"/><circle cx="450" cy="74" r="3"/><circle cx="480" cy="74" r="3"/><circle cx="510" cy="74" r="3"/></g>
+    <g transform="rotate(-7 280 170)"><rect x="110" y="40" width="340" height="250" rx="22" fill="#f4f7fc" stroke="#e2e8f3" stroke-width="3"/>
+      <rect x="128" y="58" width="304" height="200" rx="8" fill="#a9c9fb"/>
+      <circle cx="380" cy="100" r="20" fill="#fbbc05"/>
+      <path d="M128 258V200l80-70 55 55 40-50 129 90v33z" fill="#3b6cc4"/><path d="M128 258V225l100-45 70 40 134-20v58z" fill="#25483a"/></g>
+    <path d="M410 130l75-32 75 32v62c0 52-34 82-75 98-41-16-75-46-75-98z" fill="#1a6df0" transform="translate(-30 0)"/>
+    <g transform="translate(-30 0)"><rect x="452" y="170" width="66" height="54" rx="10" fill="#fff"/><path d="M466 170v-16a19 19 0 0 1 38 0v16" fill="none" stroke="#fff" stroke-width="11"/><circle cx="485" cy="194" r="7" fill="#1a6df0"/><rect x="482" y="196" width="6" height="16" rx="3" fill="#1a6df0"/></g>
+  </svg>
+</section>
+
+<section class="card tool" id="tool" aria-label="PixelVault tool">
+  <div class="card-head">
+    <div class="seg" id="modeSeg" role="group" aria-label="Mode">
+      <button type="button" class="on" data-mode="image" aria-pressed="true">Image</button>
+      <button type="button" data-mode="text" aria-pressed="false">Text</button>
+    </div>
+    <div class="seg tabs" id="actionSeg" role="group" aria-label="Action">
+      <button type="button" class="on" data-action="encrypt" aria-pressed="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M7 10V8a5 5 0 0 1 10 0v2h1a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2zm2 0h6V8a3 3 0 0 0-6 0zm3 4a2 2 0 0 0-1 3.700V19h2v-1.300A2 2 0 0 0 12 14z"/></svg>Encrypt</button>
+      <button type="button" data-action="decrypt" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V8a4 4 0 0 1 7.500-2"/><circle cx="12" cy="15.500" r="1.200" fill="currentColor"/></svg>Decrypt</button>
+    </div>
+  </div>
+
+  <div class="card-body">
+    <div class="pane-left">
+      <div id="imagePane">
+        <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Upload an image: drag and drop or browse files">
+          <input type="file" id="fileInput" accept=".png,.jpg,.jpeg,.bmp,.webp,image/png,image/jpeg,image/bmp,image/webp" hidden>
+          <div class="dz-empty" id="dzEmpty">
+            <svg viewBox="0 0 64 48" width="62" height="46" fill="none" stroke="#1a6df0" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 38a12 12 0 0 1-1-24 17 17 0 0 1 32 4 10 10 0 0 1 0 20H42"/><path d="M32 44V22M24 30l8-8 8 8"/></svg>
+            <strong id="dzTitle">Upload your image</strong>
+            <span class="muted">Drag and drop or browse files</span>
+            <span class="btn small" id="chooseBtn"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Choose File</span>
+            <span class="hint">PNG, JPG, BMP or WebP · up to {{ max_mb }} MB · up to 25 megapixels</span>
+          </div>
+          <div class="dz-preview" id="dzPreview" hidden>
+            <img id="previewImg" alt="Preview of the selected image">
+            <span class="file-name" id="fileName"></span>
+            <span class="muted small-note">Select another file or drop a new one to replace it.</span>
+          </div>
+        </div>
+      </div>
+      <div id="textPane" hidden>
+        <label for="textInput" class="field-label" id="textLabel">Text to encrypt</label>
+        <textarea id="textInput" rows="8" spellcheck="false" placeholder="Type or paste text. Urdu, Arabic, emoji and other Unicode work."></textarea>
+        <div class="counter muted" id="counter">0 / {{ '{:,}'.format(max_text) }}</div>
+      </div>
+    </div>
+
+    <div class="divider" aria-hidden="true"></div>
+
+    <div class="pane-right">
+      <label for="password" class="field-label">Password</label>
+      <div class="input-wrap">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        <input id="password" type="password" inputmode="numeric" autocomplete="off" placeholder="Enter numeric password..." maxlength="10">
+        <button type="button" class="show-btn" id="showBtn" aria-label="Show password" aria-pressed="false">Show</button>
+      </div>
+      <p class="hint" id="pwHint">Digits only, from 0 to 4294967295. Use the same number to decrypt.</p>
+      <button type="button" class="btn big" id="processBtn">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg><span id="processLabel">Process Image</span>
+      </button>
+      <p class="status" id="status" role="status" aria-live="polite" hidden></p>
+    </div>
+  </div>
+</section>
+
+<section class="result" id="result" aria-label="Result" hidden>
+  <h2><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#3fbf7a"/><path d="M9 16.500l5 5 9-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Result</h2>
+  <div class="result-grid" id="imageResult">
+    <figure><figcaption id="origCap">Original Image</figcaption><img id="origImg" alt="Original image"></figure>
+    <figure><figcaption id="procCap">Processed Image</figcaption><img id="procImg" alt="Processed image"></figure>
+    <div class="result-actions">
+      <a class="btn ghost" id="downloadBtn" href="#" download="pixelvault_result.png"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M5 21h14"/></svg>Download Result</a>
+      <button class="btn ghost" id="againBtn" type="button"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14-4L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4l2-2M20 20v-5h-5"/></svg>Process Another Image</button>
+    </div>
+  </div>
+  <div id="textResult" hidden>
+    <label for="textOutput" class="field-label" id="outLabel">Encrypted text (Base64)</label>
+    <textarea id="textOutput" rows="7" readonly spellcheck="false"></textarea>
+    <div class="result-row">
+      <button class="btn ghost" id="copyBtn" type="button">Copy</button>
+      <button class="btn ghost" id="textDownloadBtn" type="button">Download</button>
+      <button class="btn ghost" id="clearBtn" type="button">Clear</button>
+    </div>
+  </div>
+</section>
+
+<section class="info" id="about">
+  <h2>About PixelVault</h2>
+  <p>PixelVault is a small teaching project. It turns a number you choose into a long stream of pseudo-random bytes, then combines those bytes with your image or text using XOR. Running the same steps with the same number undoes the change.</p>
+  <div class="warn">
+    <h3>This is not secure encryption</h3>
+    <ul>
+      <li>XOR with a seeded random generator is not cryptographically secure. Do not use it for anything private or important.</li>
+      <li>Reusing the same password for several files has security weaknesses: comparing two results can reveal information about both.</li>
+      <li>Wrong passwords cannot reliably be detected. A wrong number simply produces a different image or unreadable text.</li>
+      <li>Base64 is encoding, not encryption. It only makes the bytes printable and hides nothing.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="info" id="how">
+  <h2>How It Works</h2>
+  <ol class="steps">
+    <li><strong>Choose what to process.</strong> Pick Image or Text, then Encrypt or Decrypt.</li>
+    <li><strong>Enter a numeric password.</strong> The number (0 to 4294967295) seeds NumPy’s random generator, which makes a key the same size as your data.</li>
+    <li><strong>XOR.</strong> Every pixel value, or every byte of your UTF-8 text, is combined with the matching key value. Applying the same key again restores the original.</li>
+    <li><strong>Get the result.</strong> Images come back as lossless PNG files that you can download and that expire after about an hour. Text comes back as Base64 that you can copy or save.</li>
+  </ol>
+  <p class="muted">Your browser sends the data to the Flask server running on this computer, Flask checks it, the XOR engine processes it, and Flask sends the result back. Uploaded images are deleted right after processing.</p>
+</section>
+</main>
+
+<footer class="site-footer">PixelVault <i></i> Educational XOR demo. Not secure encryption.</footer>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
