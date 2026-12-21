@@ -27,7 +27,7 @@ import admin_store
 
 BASE_DIR = Path(__file__).resolve().parent
 
-MAX_UPLOAD_BYTES = 25 * 1024 * 1024      # 10 MB per image
+MAX_UPLOAD_BYTES = 30 * 1024 * 1024      # 30 MB per image
 MAX_PIXELS = 25_000_000                  # 25 megapixels
 MAX_TEXT_CHARS = 100_000                 # plain text length
 MAX_CIPHER_CHARS = 600_000               # Base64 of 100,000 emoji-heavy chars fits
@@ -146,7 +146,7 @@ def create_app(test_config=None):
     def handle_http_error(err):
         if request.path.startswith(("/api/", "/outputs/")):
             messages = {
-                413: "The upload is too large. The maximum size is 10 MB.",
+                413: "The upload is too large. The maximum size is 30 MB.",
                 404: "Not found.",
                 405: "That method is not allowed here.",
             }
