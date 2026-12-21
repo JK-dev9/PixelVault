@@ -27,7 +27,7 @@ import admin_store
 
 BASE_DIR = Path(__file__).resolve().parent
 
-MAX_UPLOAD_BYTES = 30 * 1024 * 1024      # 30 MB per image
+MAX_UPLOAD_BYTES = 25 * 1024 * 1024      # 25 MB per image
 MAX_PIXELS = 25_000_000                  # 25 megapixels
 MAX_TEXT_CHARS = 100_000                 # plain text length
 MAX_CIPHER_CHARS = 600_000               # Base64 of 100,000 emoji-heavy chars fits
